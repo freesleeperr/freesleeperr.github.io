@@ -1,6 +1,435 @@
 @font-face {
-  font-family: "PixelFont"; /* 自定义字体名称 */
-  src: url("fusionpixel12px.ttf") format("ttf"),
-    /* 字体文件路径和格式 */ url("fusionpixel12px.ttf") format("truetype");
-  /* 如果有多个格式的字体文件，可以提供多个src属性 */
+  font-family: "Melly Sans";
+  src: local("OS Melly Sans v0.88"), local("OSMellySansv0.88-Regular"),
+    local("OS Melly Sans Regular"), local("OSMellySans-Regular"),
+    local("OS Melly Sans"), local("Melly Sans");
+}
+
+@font-face {
+  font-family: "Melly Sans Irregular";
+  src: local("OS Melly Sans v0.88 Irregular"), local("OSMellySansv0.88-Irregular"),
+    local("OS Melly Sans Irregular"), local("OSMellySans-Irregular"),
+    local("Melly Sans Irregular");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans-latin-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Custom lettering for the wordmark and curved navigation. */
+@font-face {
+  font-family: "Ino Display";
+  src: url("./fonts/ino-display.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: PixelFont;
+  src: url("./fusionpixel12px.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #bfdbfc;
+  --yellow: hsl(293, 100%, 93%);
+  --pink: #000000;
+  --margin: clamp(20px, 3.3vw, 80px);
+  --body-font: "Melly Sans", "DM Sans", Helvetica, Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --display-font: "Melly Sans Irregular", "Ino Display", var(--body-font);
+  font: 20px/1.3 var(--body-font);
+  color: #090909;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+a,
+summary {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 5px;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin: clamp(22px, 4.2vh, 54px) var(--margin) 0;
+  font-size: clamp(17px, 1.42vw, 24px);
+}
+
+.menu {
+  position: relative;
+  justify-self: start;
+  z-index: 1;
+}
+
+summary,
+.languages {
+  display: flex;
+  align-items: center;
+  gap: .48em;
+}
+
+summary {
+  padding: .29em .58em;
+  background: var(--yellow);
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu[open] summary,
+summary:hover {
+  color: white;
+  background: var(--ink);
+}
+
+.menu nav {
+  position: absolute;
+  background: var(--yellow);
+  padding: .65em 1em;
+  min-width: 10em;
+  display: grid;
+}
+
+.menu nav>* {
+  text-align: left;
+  padding: .42em 0;
+}
+
+.menu nav>*:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.languages {
+  justify-self: end;
+  gap: .9em;
+}
+
+.languages button {
+  min-height: 2em;
+}
+
+.languages button[aria-pressed=true],
+.languages button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: clamp(30px, 5vh, 90px);
+  padding: clamp(22px, 4.2vh, 84px) var(--margin) clamp(36px, 6.8vh, 112px);
+}
+
+h1 {
+  margin: 0 auto;
+  color: var(--ink);
+  font: 400 min(20vw, 34vh, 404px)/1.1 var(--display-font);
+  white-space: nowrap;
+}
+
+h1 span {
+  display: inline-block;
+}
+
+h1 span:nth-child(1) {
+  transform: translateY(.1em) rotate(-15deg);
+}
+
+h1 span:nth-child(2) {
+  transform: translateY(-.035em) rotate(-9deg);
+}
+
+h1 span:nth-child(3) {
+  transform: translateY(-.13em) rotate(8deg);
+}
+
+h1 span:nth-child(4) {
+  transform: translateY(-.08em) rotate(10deg);
+}
+
+h1 span:nth-child(5) {
+  transform: translateY(.04em) rotate(7deg);
+}
+
+h1 span:nth-child(6) {
+  transform: translateY(.05em) rotate(-6deg);
+}
+
+h1 span:nth-child(7) {
+  transform: translateY(-.08em) rotate(-16deg);
+}
+
+.dials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 1840px);
+  margin: 0 auto;
+}
+
+.dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: clamp(12px, 2.8vh, 38px);
+  font-size: clamp(21px, 1.85vw, 36px);
+}
+
+.dial:nth-child(1) {
+  --angle: -27deg;
+}
+
+.dial:nth-child(2) {
+  --angle: 12deg;
+}
+
+.dial:nth-child(3) {
+  --angle: 27deg;
+}
+
+.dial svg {
+  display: block;
+  pointer-events: none;
+  fill: var(--ink);
+  width: min(20vw, 34vh, 365px);
+  overflow: visible;
+  transform: rotate(var(--angle));
+  transition: transform .5s cubic-bezier(.17, .82, .28, 1.32);
+}
+
+.dial text {
+  font: 400 38px var(--display-font);
+  text-anchor: middle;
+}
+
+.dial span {
+  position: relative;
+  padding: .1em .38em;
+  background: linear-gradient(var(--yellow), var(--yellow)) no-repeat left bottom / 0% 100%;
+  transition: background-size .23s;
+}
+
+.dial:is(:hover, :focus-visible) span {
+  background-size: 100% 100%;
+}
+
+.dial:is(:hover, :focus-visible) svg {
+  transform: rotate(0deg);
+}
+
+footer {
+  --pitch: 4px;
+  background: var(--pink);
+  color: var(--ink);
+  display: flex;
+  align-items: stretch;
+  min-height: clamp(84px, 5.9vw, 98px);
+  font-size: clamp(16px, 1.32vw, 24px);
+}
+
+.ticker {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  align-content: center;
+  padding-left: calc(6 * var(--pitch));
+}
+
+.track,
+.message {
+  display: flex;
+  align-items: center;
+}
+
+.track {
+  width: max-content;
+  /* Each Fusion Pixel glyph has twelve rows per em. */
+  font: calc(12 * var(--pitch))/1.5 PixelFont, monospace;
+  white-space: nowrap;
+}
+
+.message {
+  flex: none;
+  --dots: radial-gradient(circle closest-side, #000 62%, transparent 92%) 0 0 / var(--pitch) var(--pitch);
+  -webkit-mask: var(--dots);
+  mask: var(--dots);
+}
+
+.message>*::after {
+  content: "✳";
+  display: inline-block;
+  width: 2em;
+  -webkit-text-stroke: .045em;
+  text-align: center;
+}
+
+.message :is(a, button):hover {
+  color: black;
+}
+
+.message :is(a, button):focus-visible {
+  background: var(--yellow);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog {
+  width: min(90vw, 620px);
+  padding: clamp(24px, 4vw, 48px);
+  color: inherit;
+  border: 2px solid var(--ink);
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.65;
+}
+
+dialog::backdrop {
+  background: #1511b64a;
+}
+
+h2 {
+  margin: 0 1em .6em 0;
+  font-family: var(--display-font);
+  font-weight: 400;
+  line-height: 1.12;
+  font-size: clamp(32px, 4vw, 56px);
+  color: var(--ink);
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: .4em .55em;
+  font-size: .9em;
+  color: var(--ink);
+}
+
+.credit {
+  font-size: .8em;
+  margin-bottom: 0;
+}
+
+.credit a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.next {
+  display: inline-block;
+  padding: .25em .6em;
+  background: var(--yellow);
+}
+
+.next:hover,
+.close:hover {
+  color: white;
+  background: var(--ink);
+}
+
+@media (max-width: 1100px),
+(max-height: 780px) {
+  footer {
+    --pitch: 3px;
+    min-height: 64px;
+  }
+}
+
+@media (max-width: 740px) {
+  header {
+    font-size: 16px;
+  }
+
+  .languages {
+    gap: .6em;
+  }
+
+  main {
+    padding-block: 28px 40px;
+    gap: 32px;
+  }
+
+  .dials {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
+
+  .dial {
+    font-size: clamp(18px, 4.7vw, 24px);
+    gap: 8px;
+  }
+
+  .dial svg {
+    width: min(40vw, 210px);
+  }
+
+  .dial text {
+    font-size: 36px;
+  }
+
+  .dial:nth-child(2) {
+    --angle: 27deg;
+  }
+
+  .dial:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    --angle: -12deg;
+  }
+}
+
+@media (max-width: 365px) {
+  header {
+    font-size: 14px;
+  }
+
+  .dial {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dial svg,
+  .dial span {
+    transition: none;
+  }
 }

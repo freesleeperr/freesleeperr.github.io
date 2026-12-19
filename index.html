@@ -1,18 +1,75 @@
 <!DOCTYPE html>
-<html lang="zh">
-
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ino game 个人游戏作品站。了解 ino，访问 itch.io 和 GitHub。">
+  <title>ino game</title>
   <link rel="stylesheet" href="./public/style.css">
-  <title>ino</title>
+  <script defer src="./public/site.js"></script>
+  <script defer src="./public/weather.js"></script>
 </head>
+<body>
+  <header>
+    <details class="menu">
+      <summary data-en="Menu">菜单</summary>
+      <nav aria-label="Menu">
+        <a href="https://ino-game.itch.io/" target="_blank" rel="noopener">itch.io</a>
+        <button data-panel="about" data-en="About me">关于我</button>
+        <a href="https://github.com/freesleeperr" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </details>
+    <div class="languages" role="group" aria-label="语言 / Language">
+      <button lang="zh-CN" aria-pressed="true">中文</button>
+      <button lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main>
+    <h1 aria-label="ino game"><span>i</span><span>n</span><span>o</span> <span>g</span><span>a</span><span>m</span><span>e</span></h1>
+    <nav class="dials" aria-label="ino game">
+      <a class="dial" href="https://ino-game.itch.io/" target="_blank" rel="noopener">
+        <svg viewBox="-130 -155 260 134" aria-hidden="true">
+          <path id="itch-arc" d="M-98 0A98 98 0 0 1 98 0" fill="none"/>
+          <text><textPath href="#itch-arc" startOffset="50%">itch.io</textPath></text>
+        </svg>
+        <span data-en="My games">我的游戏</span>
+      </a>
+      <button class="dial" data-panel="about">
+        <svg viewBox="-130 -155 260 134" aria-hidden="true">
+          <path id="about-arc" d="M-98 0A98 98 0 0 1 98 0" fill="none"/>
+          <text><textPath href="#about-arc" startOffset="50%">About me</textPath></text>
+        </svg>
+        <span data-en="ino">关于我</span>
+      </button>
+      <a class="dial" href="https://github.com/freesleeperr" aria-label="GitHub / freesleeperr" target="_blank" rel="noopener">
+        <svg viewBox="-130 -155 260 134" aria-hidden="true">
+          <path id="github-arc" d="M-98 0A98 98 0 0 1 98 0" fill="none"/>
+          <text><textPath href="#github-arc" startOffset="50%">GitHub</textPath></text>
+        </svg>
+        <span>freesleeperr</span>
+      </a>
+    </nav>
+  </main>
+  <footer>
+    <div class="ticker">
+      <div class="track"></div>
+    </div>
+  </footer>
 
-<body style="margin: 20px;background: hsl(0, 0%, 0%);font-family: PixelFont, sans-serif;color: aliceblue;">
-  <h1 style="color:rgb(115, 144, 230);">ino game</h1>
-  <h2 style="color: rgb(21, 201, 141);">纸箱跳跃</h2>
-  <p>横板跑酷</p>
-  <p>使用跳跃发射飞弹，避开障碍，消灭敌人</p>
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title" data-en="About me">关于我</h2>
+    <p data-en="Hi, I’m ino. This is my personal site for the games I make.">你好，我是 ino。这里用来分享我做的游戏。</p>
+    <a class="next" href="https://github.com/freesleeperr" target="_blank" rel="noopener">GitHub / freesleeperr</a>
+    <p class="credit">
+      <span data-en="Weather data by">天气数据来自</span>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+      · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      <br>
+      <span data-en="With location permission, approximate coordinates are sent to Open-Meteo for weather and to BigDataCloud for the city name.">允许定位后，网站会把粗略坐标发给 Open-Meteo 查询天气，并发给 BigDataCloud 查询城市名。</span>
+    </p>
+  </dialog>
+  <template id="close">
+    <button class="close" data-en="Close" autofocus>关闭</button>
+  </template>
 </body>
-
 </html>
