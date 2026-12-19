@@ -34,7 +34,6 @@
 :root {
   --ink: #bfdbfc;
   --yellow: hsl(293, 100%, 93%);
-  --pink: #616161;
   --margin: clamp(20px, 3.3vw, 80px);
   --body-font: "Melly Sans", "DM Sans", Helvetica, Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --display-font: "Melly Sans Irregular", "Ino Display", var(--body-font);
@@ -260,8 +259,8 @@ h1 span:nth-child(8) {
 
 footer {
   --pitch: 4px;
-  background: var(--pink);
-  color: var(--ink);
+  background: #e8e9ed;
+  color: #404452;
   display: flex;
   align-items: stretch;
   min-height: clamp(84px, 5.9vw, 98px);
