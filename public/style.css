@@ -34,7 +34,7 @@
 :root {
   --ink: #bfdbfc;
   --yellow: hsl(293, 100%, 93%);
-  --pink: #000000;
+  --pink: #616161;
   --margin: clamp(20px, 3.3vw, 80px);
   --body-font: "Melly Sans", "DM Sans", Helvetica, Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --display-font: "Melly Sans Irregular", "Ino Display", var(--body-font);
