@@ -33,7 +33,7 @@
 
 :root {
   --ink: #bfdbfc;
-  --yellow: hsl(293, 100%, 93%);
+  --yellow: hsl(293, 100%, 73%);
   --margin: clamp(20px, 3.3vw, 80px);
   --body-font: "Melly Sans", "DM Sans", Helvetica, Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --display-font: "Melly Sans Irregular", "Ino Display", var(--body-font);
@@ -259,8 +259,8 @@ h1 span:nth-child(8) {
 
 footer {
   --pitch: 4px;
-  background: #e8e9ed;
-  color: #404452;
+  background: #d9dcedec;
+  color: #0000004d;
   display: flex;
   align-items: stretch;
   min-height: clamp(84px, 5.9vw, 98px);
@@ -325,7 +325,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: #1511b64a;
+  background: #7876ff4a;
 }
 
 h2 {
