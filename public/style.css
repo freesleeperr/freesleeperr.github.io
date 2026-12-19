@@ -161,11 +161,15 @@ h1 {
   margin: 0 auto;
   color: var(--ink);
   font: 400 min(20vw, 34vh, 404px)/1.1 var(--display-font);
-  white-space: nowrap;
+  white-space: pre;
 }
 
 h1 span {
   display: inline-block;
+  /* Extend the background without increasing the heading's line height. */
+  padding-block: .05em;
+  margin-block: -.05em;
+  background: var(--yellow);
 }
 
 h1 span:nth-child(1) {
@@ -180,19 +184,19 @@ h1 span:nth-child(3) {
   transform: translateY(-.13em) rotate(8deg);
 }
 
-h1 span:nth-child(4) {
+h1 span:nth-child(5) {
   transform: translateY(-.08em) rotate(10deg);
 }
 
-h1 span:nth-child(5) {
+h1 span:nth-child(6) {
   transform: translateY(.04em) rotate(7deg);
 }
 
-h1 span:nth-child(6) {
+h1 span:nth-child(7) {
   transform: translateY(.05em) rotate(-6deg);
 }
 
-h1 span:nth-child(7) {
+h1 span:nth-child(8) {
   transform: translateY(-.08em) rotate(-16deg);
 }
 
